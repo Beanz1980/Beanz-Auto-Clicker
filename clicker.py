@@ -60,30 +60,30 @@ def get_settings():
         args = p.parse_args()
         return args.delay, args.button
 
-delay = ask("Delay in seconds", DEFAULT_DELAY, float, lambda d: d > 0)
-button = ask("Button (left/right.middle)", DEFAULT_BUTTON, str,
+    delay = ask("Delay in seconds", DEFAULT_DELAY, float, lambda d: d > 0)
+    button = ask("Button (left/right.middle)", DEFAULT_BUTTON, str,
              lambda b: b in BUTTONS)
-return delay, button
+    return delay, button
 
 def main():
-    delay, button =get_setting()
+    delay, button = get_settings()
 
-clicker = AutoClicker(delay, BUTTONS[button])
-clicker.start()
+    clicker = AutoClicker(delay, BUTTONS[button])
+    clicker.start()
 
-print(f"\nAuto clicker ready ({button} button, {delay}s delay)")
-print("F6 to start/stop clicker")
-print("ECS to exit")
+    print(f"\nAuto clicker ready ({button} button, {delay}s delay)")
+    print("F6 to start/stop clicker")
+    print("ECS to exit")
 
-def on_press(key):
-    if key == Key.f6:
-        clicker.toggle()
-    elif key == Key.esc:
-        clicker.exit()
-        return False
+    def on_press(key):
+        if key == Key.f6:
+            clicker.toggle()
+        elif key == Key.esc:
+            clicker.exit()
+            return False
 
-with Listener(on_press=on_press) as listener:
-    listener.join()
+    with Listener(on_press=on_press) as listener:
+        listener.join()
 
 if __name__ == "__main__":
     main()
