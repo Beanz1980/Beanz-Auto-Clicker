@@ -5,7 +5,7 @@ A simple auto clicker. F6 is used for start and pause. Esc is used to quit the p
 This project was made and tested on a Linux machine (Arch btw). The steps to use are as follows:
 
 1. Download the Linux version (clicker-ubuntu-22.04)
-2. In your terminal, cd into downloads, unzip the file, and click away
+2. In your terminal cd into downloads, unzip the file, and click away
 
 ```bash
 cd ~/Downloads #or wherever your computer downloaded it
@@ -33,6 +33,7 @@ xattr -d com.apple.quarentine clicker-macos-latest
 3. But Mac is difficult and you must keep going. It is going to block any programs from controlling your mouse and reading key presses until you let it. Go to:
 
 System Settings → Privacy & Security → Accessibility → add/enable Terminal
+
 System Settings → Privacy & Security → Input Monitoring → add/enable Terminal
 
 4. And now you should be good to go!
