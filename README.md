@@ -63,4 +63,4 @@ If you pause the clicker it will stop clicking after a few minutes of being inac
 
 As noted above the Linux version does not work on Wayland
 
-As noted above the Mac version does not work on Intel based Mac's
+As noted above the Mac version does not work on Intel based Macs
