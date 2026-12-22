@@ -4,7 +4,7 @@ A simple auto clicker. F6 is used for start and pause. Esc is used to quit the p
 The demo for this project is located [here](https://beanz1980.github.io/Beanz-Auto-Clicker/)
 
 ## Use on Linux
-This project was made and tested on a Linux machine (Arch btw). Note that this project won't work on WaylandThe steps to use are as follows:
+This project was made and tested on a Linux machine (Arch btw). Note that this project won't work on Wayland. The steps to use are as follows:
 
 1. Download the Linux version (clicker-ubuntu-22.04)
 2. In your terminal cd into downloads, unzip the file if necessary, and click away
@@ -52,11 +52,15 @@ System Settings → Privacy & Security → Input Monitoring → add/enable Termi
 ```bash
 cd $HOME\Downloads
 #   X = seconds between clicks
-#   Y = left, right, middle
+#   Y = left, right, or middle
 .\clicker-windows-latest.exe --delay X --button Y
 ```
-4. It is likely windows protections will trigger just like they do with any new file, you'll just have to click "run anyway" or run the file as an administrator.
+4. It is likely windows protections will trigger just like they do with any new file. You'll just have to click "run anyway" or run the file as an administrator
 
 ## Notable
 
-If you pause the clicker it will stop clicking after a few minutes of being paused
+If you pause the clicker it will stop clicking after a few minutes of being inactive
+
+As noted above the Linux version does not work on Wayland
+
+As noted above the Mac version does not work on Intel based Mac's
