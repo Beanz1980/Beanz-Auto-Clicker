@@ -35,7 +35,7 @@ class AutoClicker(threading.Thread):
             time.sleep(0.01)
 
 def ask(prompt, default, cast=str, valid=None):
-    """Prompt unit the input is valid. Enter alone returns the default."""
+    """Prompt until the input is valid. Enter alone returns the default."""
     while True:
         raw = input(f"{prompt} [{default}]: ").strip()
         if not raw:
@@ -43,7 +43,7 @@ def ask(prompt, default, cast=str, valid=None):
         try:
             value = cast(raw)
         except ValueError:
-            print(f"Cloudn't read '{raw}', try again.")
+            print(f"Couldn't read '{raw}', try again.")
             continue
         if valid and not valid(value):
             print("That value isn't allowed, try again.")
@@ -53,15 +53,17 @@ def ask(prompt, default, cast=str, valid=None):
 def get_settings():
     """Use command-line flags if given, otherwise prompt interactively."""
     if len(sys.argv) > 1:
-        p=argparse.ArgumentParser(decription="Simple Auto CLicker")
+        p=argparse.ArgumentParser(description="Simple Auto Clicker")
         p.add_argument("--delay", type=float, default=DEFAULT_DELAY,
                         help="seconds between clicks")
         p.add_argument("--button", choices=BUTTONS, default=DEFAULT_BUTTON)
         args = p.parse_args()
+        if args.delay <= 0:
+            p.error("--delay must be greater than 0")
         return args.delay, args.button
 
     delay = ask("Delay in seconds", DEFAULT_DELAY, float, lambda d: d > 0)
-    button = ask("Button (left/right.middle)", DEFAULT_BUTTON, str,
+    button = ask("Button (left/right/middle)", DEFAULT_BUTTON, str,
              lambda b: b in BUTTONS)
     return delay, button
 
@@ -73,7 +75,7 @@ def main():
 
     print(f"\nAuto clicker ready ({button} button, {delay}s delay)")
     print("F6 to start/stop clicker")
-    print("ECS to exit")
+    print("Esc to exit")
 
     def on_press(key):
         if key == Key.f6:
