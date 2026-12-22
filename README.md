@@ -3,6 +3,8 @@ A simple auto clicker. F6 is used for start and pause. Esc is used to quit the p
 
 The demo for this project is located [here](https://beanz1980.github.io/Beanz-Auto-Clicker/)
 
+![Demo](images/image.jpg)
+
 ## Use on Linux
 This project was made and tested on a Linux machine (Arch btw). Note that this project won't work on Wayland. The steps to use are as follows:
 
@@ -64,3 +66,5 @@ If you pause the clicker it will stop clicking after a few minutes of being inac
 As noted above the Linux version does not work on Wayland
 
 As noted above the Mac version does not work on Intel based Mac's
+
+AI assistance was used in this project
